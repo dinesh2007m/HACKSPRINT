@@ -41,7 +41,7 @@ Government and institutional surveys today are overwhelmingly English-first, tex
 
 This platform lets an **Institution Admin** author a survey once in a base language. The system **automatically translates** it into multiple regional languages, and citizens can respond by **typing or speaking**. Open-ended answers are automatically **sentiment-tagged and summarized** using AI, feeding a **real-time analytics dashboard** and a **one-click exportable report** (PDF/DOCX) for officials.
 
-**[ASSUMPTION]** No specific AI vendor was mandated, so this project uses a general-purpose LLM API for translation-assist, sentiment analysis, and summarization, combined with browser-native Web Speech APIs for voice input/output — keeping the build fast, dependency-light, and swappable for dedicated vendor APIs later.
+This project uses a general-purpose LLM API for translation-assist, sentiment analysis, and summarization, combined with browser-native Web Speech APIs for voice input/output — keeping the build fast, dependency-light, and swappable for dedicated vendor APIs later.
 
 ---
 
@@ -67,8 +67,6 @@ This platform lets an **Institution Admin** author a survey once in a base langu
 | 🔐 Role-based access | Super Admin, Institution Admin, Analyst, Citizen |
 | 📴 Offline queueing | Field agents can collect responses offline and sync later |
 
-See [`docs/01_Master_Report.docx`](./docs/01_Master_Report.docx) for the full feature breakdown, MVP scoping, and stretch goals.
-
 ---
 
 ## Tech Stack
@@ -84,7 +82,6 @@ See [`docs/01_Master_Report.docx`](./docs/01_Master_Report.docx) for the full fe
 | Reporting | Python `docx` / `reportlab` / `WeasyPrint` |
 | Deployment | Vercel (frontend) + Render/Railway (backend) + Supabase (data) |
 
-Full rationale in [`docs/02_Developer_Guide.md`](./docs/02_Developer_Guide.md).
 
 ---
 
@@ -246,29 +243,6 @@ Full table definitions and ER diagram: [`docs/03_API_Documentation.md`](./docs/0
 
 Full endpoint reference with request/response schemas and status codes: [`docs/03_API_Documentation.md`](./docs/03_API_Documentation.md).
 
----
-
-## Screenshots
-
-> **[ASSUMPTION]** UI screenshots/mockups to be added here once the Figma prototype and/or working build are available. Suggested pages to capture: Login, Admin Dashboard, Survey Builder, Citizen Survey (with language selector + voice input), Analytics Dashboard, Report Preview.
-
-```
-docs/screenshots/
-├── login.png
-├── admin-dashboard.png
-├── survey-builder.png
-├── citizen-survey.png
-├── analytics-dashboard.png
-└── report-preview.png
-```
-
----
-
-## Demo
-
-A 6–7 minute live demo script is provided in [`docs/05_Judge_Demo_Guide.md`](./docs/05_Judge_Demo_Guide.md), covering: survey creation → auto-translation → citizen voice response → live dashboard update → report export.
-
-A recorded backup demo video is recommended in case of live network/API issues during judging.
 
 ---
 
@@ -284,8 +258,6 @@ cd frontend
 npm run test
 ```
 
-See [`docs/02_Developer_Guide.md#testing`](./docs/02_Developer_Guide.md) for the full testing strategy, including manual QA checklist and AI-output spot checks.
-
 ---
 
 ## Deployment
@@ -295,8 +267,6 @@ See [`docs/02_Developer_Guide.md#testing`](./docs/02_Developer_Guide.md) for the
 | Frontend | Vercel / Netlify |
 | Backend | Render / Railway / Fly.io |
 | Database / Auth / Storage | Supabase (managed) |
-
-See [`docs/02_Developer_Guide.md#deployment`](./docs/02_Developer_Guide.md) for step-by-step deployment and CI/CD notes.
 
 ---
 
@@ -311,42 +281,7 @@ See [`docs/02_Developer_Guide.md#deployment`](./docs/02_Developer_Guide.md) for 
 | Member 5 | Data & Analytics Lead |
 | Member 6 | QA, DevOps & Presentation Lead |
 
-**[ASSUMPTION]** Replace with actual team member names before submission.
+----
 
----
-
-## Documentation Set
-
-This README is the entry point. Full documentation lives in [`/docs`](./docs):
-
-| Document | Purpose |
-|---|---|
-| `01_Master_Report.docx` | Full A–Z project report (40 sections + appendix) |
-| `02_Developer_Guide.md` | SQL schema, env vars, git workflow, setup, CI/CD |
-| `03_API_Documentation.md` | Full endpoint reference (OpenAPI-style) |
-| `04_Diagrams_Pack.md` | ER, sequence, component, deployment, activity, DFD diagrams |
-| `05_Judge_Demo_Guide.md` | Condensed demo script + judge Q&A for live judging |
-
----
-
-## Roadmap
-
-- [ ] Native mobile apps with full offline-first sync
-- [ ] Government identity integration (DigiLocker/Aadhaar-based OTP) for verified participation
-- [ ] Support for all 22 scheduled Indian languages with human-reviewed translation QA
-- [ ] Advanced topic modeling (BERTopic) for large-scale open-text analysis
-- [ ] SMS/IVR survey channel for non-smartphone citizens
-- [ ] Multi-tenant hierarchy (state → district → block dashboards)
-- [ ] Public-facing anonymized transparency dashboards
-
-Full future scope discussion: `docs/01_Master_Report.docx`, Section 39.
-
----
-
-## License
-
-**[ASSUMPTION]** Licensed under MIT unless your hackathon/institution specifies otherwise — update this section to match your event's IP/licensing rules before public release.
-
----
 
 <p align="center">Built for Digital Governance · Hackathon MVP · 6-member student team</p>
