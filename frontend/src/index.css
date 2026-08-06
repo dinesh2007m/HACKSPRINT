@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-gov-blue: #1e3a8a;
+    --color-gov-blue-dark: #172554;
+    --color-gov-slate-bg: #f8fafc;
+    --color-gov-border: #e2e8f0;
+    --color-gov-text-main: #0f172a;
+    --color-gov-text-muted: #475569;
+  }
+
+  body {
+    background-color: var(--color-gov-slate-bg);
+    color: var(--color-gov-text-main);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom Focus Ring for High Accessibility Standards */
+  :focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Enterprise Table Styling Standards */
+  .gov-table {
+    @apply w-full text-left text-sm text-gov-slate-700 border-collapse;
+  }
+  
+  .gov-table th {
+    @apply bg-gov-slate-100 text-gov-slate-800 font-semibold px-4 py-3 border-b border-gov-slate-200 uppercase tracking-wider text-xs;
+  }
+  
+  .gov-table td {
+    @apply px-4 py-3.5 border-b border-gov-slate-200 bg-white text-gov-slate-800;
+  }
+  
+  .gov-table tr:hover td {
+    @apply bg-gov-slate-50;
+  }
+
+  /* Custom Clean Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
